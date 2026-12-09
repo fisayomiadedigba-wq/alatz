@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { UserPreferences } from "../types/alert";
+import type { UserPreferences, AlertCategory } from "../types/alert";
 import { Icon } from "./ui/Icon";
 import { Switch } from "./ui/Switch";
 import { PostAlertCard } from "./PostAlertCard";
@@ -106,13 +106,30 @@ export function Profile({
         </div>
         <div className="setting-row">
           <span className="setting-icon urgent"><Icon name="radar" size={19} /></span>
-          <div><strong>Priority incident alerts</strong><p>Urgent updates within {preferences.radiusKm} km</p></div>
-          <Switch checked={preferences.pushRadarEnabled} onChange={() => setPreferences((p) => ({ ...p, pushRadarEnabled: !p.pushRadarEnabled }))} />
+          <div><strong>Push notifications</strong><p>Receive alerts for your selected categories</p></div>
+          <Switch checked={preferences.pushEnabled} onChange={() => setPreferences((p) => ({ ...p, pushEnabled: !p.pushEnabled }))} />
         </div>
-        <div className="setting-row">
-          <span className="setting-icon digest"><Icon name="board" size={19} /></span>
-          <div><strong>Community digest</strong><p>Jobs and neighbourhood updates</p></div>
-          <Switch checked={preferences.pushBoardEnabled} onChange={() => setPreferences((p) => ({ ...p, pushBoardEnabled: !p.pushBoardEnabled }))} />
+        <div className="category-preferences">
+          <span className="field-label">Alert categories</span>
+          <div className="category-toggles">
+            {(["TRAFFIC", "SECURITY", "ACCIDENT", "FIRE", "WATER", "POWER", "JOB", "NEWS", "PROMO", "OTHER"] as AlertCategory[]).map((cat) => (
+              <button
+                type="button"
+                key={cat}
+                className={preferences.categories.includes(cat) ? "active" : ""}
+                onClick={() => {
+                  setPreferences((p) => ({
+                    ...p,
+                    categories: p.categories.includes(cat)
+                      ? p.categories.filter((c) => c !== cat)
+                      : [...p.categories, cat],
+                  }));
+                }}
+              >
+                {cat.charAt(0) + cat.slice(1).toLowerCase()}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 

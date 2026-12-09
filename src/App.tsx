@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useNavigate, useLocation } from "react-ro
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { AuthProvider } from "./contexts/AuthContext";
 import { Onboarding } from "./components/Onboarding";
+import { WelcomePage } from "./pages/WelcomePage";
 import { HomePage } from "./pages/HomePage";
 import { NotificationsPage } from "./pages/NotificationsPage";
 import { SavedPage } from "./pages/SavedPage";
@@ -20,9 +21,9 @@ import type { AlertItem, UserPreferences } from "./types/alert";
 const DEFAULT_PREFERENCES: UserPreferences = {
   zone: "Ikeja",
   radiusKm: 5,
-  pushRadarEnabled: true,
-  pushBoardEnabled: false,
+  pushEnabled: true,
   savedAlertIds: [],
+  categories: ["TRAFFIC", "SECURITY", "ACCIDENT", "FIRE", "WATER", "POWER", "JOB", "NEWS", "PROMO", "OTHER"],
 };
 
 function AppContent() {
@@ -109,7 +110,7 @@ function AppContent() {
       <Routes>
         <Route path="/login" element={<LoginPage onLogin={handleLogin} onNavigateToSignup={() => navigate("/signup")} />} />
         <Route path="/signup" element={<SignupPage onSignup={handleSignup} onNavigateToLogin={() => navigate("/login")} />} />
-        <Route path="*" element={<Onboarding onComplete={completeOnboarding} />} />
+        <Route path="*" element={<WelcomePage onNavigate={navigate} onNavigateToSignup={() => navigate("/signup")} />} />
       </Routes>
     );
   }

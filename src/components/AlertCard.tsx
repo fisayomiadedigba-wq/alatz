@@ -1,8 +1,8 @@
-import type { AlertItem } from "../types/alert";
+import type { AlertItem, AlertCategory } from "../types/alert";
 import { Icon, type IconName } from "./ui/Icon";
 
 const categoryTheme: Record<
-  AlertItem["category"],
+  AlertCategory,
   { label: string; accent: string; soft: string; icon: IconName }
 > = {
   TRAFFIC: { label: "Traffic", accent: "#f59e0b", soft: "#fffbeb", icon: "car" },
@@ -19,9 +19,12 @@ const categoryTheme: Record<
     icon: "warning",
   },
   FIRE: { label: "Fire", accent: "#f97316", soft: "#fff7ed", icon: "fire" },
+  WATER: { label: "Water", accent: "#3b82f6", soft: "#eff6ff", icon: "map" },
+  POWER: { label: "Power", accent: "#eab308", soft: "#fefce8", icon: "news" },
   JOB: { label: "Job", accent: "#2563eb", soft: "#eff6ff", icon: "briefcase" },
-  NEWS: { label: "Community", accent: "#0891b2", soft: "#ecfeff", icon: "news" },
-  PROMO: { label: "Local promo", accent: "#db2777", soft: "#fdf2f8", icon: "tag" },
+  NEWS: { label: "News", accent: "#0891b2", soft: "#ecfeff", icon: "news" },
+  PROMO: { label: "Promo", accent: "#db2777", soft: "#fdf2f8", icon: "tag" },
+  OTHER: { label: "Other", accent: "#6b7280", soft: "#f3f4f6", icon: "news" },
 };
 
 function timeAgo(iso: string) {
@@ -77,28 +80,24 @@ export function AlertCard({
         </div>
       </button>
       <div className="card-actions">
-        {alert.tab === "RADAR" ? (
-          <div className="feedback-actions">
-            <button
-              type="button"
-              disabled={Boolean(voted)}
-              className={voted === "still" ? "selected" : ""}
-              onClick={() => onVote("still")}
-            >
-              <Icon name="thumb" size={15} /> Still happening <b>{counts.stillHappeningCount}</b>
-            </button>
-            <button
-              type="button"
-              disabled={Boolean(voted)}
-              className={voted === "cleared" ? "selected cleared" : ""}
-              onClick={() => onVote("cleared")}
-            >
-              <Icon name="check" size={16} /> Cleared <b>{counts.clearedCount}</b>
-            </button>
-          </div>
-        ) : (
-          <span className="board-cta">{alert.category === "JOB" ? "View opportunity" : "Read update"}</span>
-        )}
+        <div className="feedback-actions">
+          <button
+            type="button"
+            disabled={Boolean(voted)}
+            className={voted === "still" ? "selected" : ""}
+            onClick={() => onVote("still")}
+          >
+            <Icon name="thumb" size={15} /> Still happening <b>{counts.stillHappeningCount}</b>
+          </button>
+          <button
+            type="button"
+            disabled={Boolean(voted)}
+            className={voted === "cleared" ? "selected cleared" : ""}
+            onClick={() => onVote("cleared")}
+          >
+            <Icon name="check" size={16} /> Cleared <b>{counts.clearedCount}</b>
+          </button>
+        </div>
         <button
           type="button"
           aria-label={saved ? "Remove bookmark" : "Save alert"}

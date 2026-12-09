@@ -1,17 +1,13 @@
 import { useState, useMemo } from "react";
-import type { AlertItem, UserPreferences, RadarCategory, BoardCategory } from "../types/alert";
+import type { AlertItem, UserPreferences, AlertCategory } from "../types/alert";
 import { Header } from "../components/Header";
 import { AlertCard } from "../components/AlertCard";
-import { MapView } from "../components/MapView";
-import { FilterPills } from "../components/FilterPills";
 import { EmptyState } from "../components/EmptyState";
 import { PostAlertCard } from "../components/PostAlertCard";
 import { BottomNav, type NavRoute } from "../components/BottomNav";
+import { Icon } from "../components/ui/Icon";
 import { MOCK_ALERTS, SERVICE_ZONES } from "../data/mockAlerts";
 import { filterExpiredAlerts } from "../lib/alertUtils";
-
-type ViewMode = "list" | "map";
-type HomeTab = "urgent" | "jobs";
 
 interface HomePageProps {
   preferences: UserPreferences;
@@ -25,6 +21,19 @@ interface HomePageProps {
   toggleSave: (id: string) => void;
 }
 
+const CATEGORY_COLORS: Record<AlertCategory, { bg: string; text: string }> = {
+  TRAFFIC: { bg: "#fef3c7", text: "#92400e" },
+  SECURITY: { bg: "#fee2e2", text: "#991b1b" },
+  ACCIDENT: { bg: "#fce7f3", text: "#9d174d" },
+  FIRE: { bg: "#ffedd5", text: "#c2410c" },
+  WATER: { bg: "#dbeafe", text: "#1e40af" },
+  POWER: { bg: "#fef9c3", text: "#854d0e" },
+  JOB: { bg: "#d1fae5", text: "#065f46" },
+  NEWS: { bg: "#e0e7ff", text: "#3730a3" },
+  PROMO: { bg: "#f3e8ff", text: "#6b21a8" },
+  OTHER: { bg: "#f3f4f6", text: "#374151" },
+};
+
 export function HomePage({
   preferences,
   setPreferences,
@@ -36,10 +45,8 @@ export function HomePage({
   onVote,
   toggleSave,
 }: HomePageProps) {
-  const [homeTab, setHomeTab] = useState<HomeTab>("urgent");
-  const [viewMode, setViewMode] = useState<ViewMode>("list");
-  const [radarFilter, setRadarFilter] = useState<"ALL" | RadarCategory>("ALL");
-  const [boardFilter, setBoardFilter] = useState<"ALL" | BoardCategory>("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<AlertCategory | "ALL">("ALL");
 
   const zoneAlerts = useMemo(
     () =>
@@ -49,18 +56,28 @@ export function HomePage({
     [preferences.zone],
   );
 
-  const urgentAlerts = filterExpiredAlerts(zoneAlerts).filter(
-    (alert) =>
-      alert.tab === "RADAR" &&
-      (radarFilter === "ALL" || alert.category === radarFilter),
-  );
-
-  const jobsAlerts = zoneAlerts
-    .filter(
-      (alert) =>
-        alert.tab === "BOARD" && (boardFilter === "ALL" || alert.category === boardFilter),
-    )
-    .sort((a, b) => Number(b.isPinned) - Number(a.isPinned));
+  const filteredAlerts = useMemo(() => {
+    let alerts = filterExpiredAlerts(zoneAlerts);
+    
+    // Filter by user's selected categories
+    alerts = alerts.filter((alert) => preferences.categories.includes(alert.category));
+    
+    if (selectedCategory !== "ALL") {
+      alerts = alerts.filter((alert) => alert.category === selectedCategory);
+    }
+    
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      alerts = alerts.filter(
+        (alert) =>
+          alert.title.toLowerCase().includes(query) ||
+          alert.summary.toLowerCase().includes(query) ||
+          alert.zone.toLowerCase().includes(query),
+      );
+    }
+    
+    return alerts.sort((a, b) => Number(b.isPinned) - Number(a.isPinned));
+  }, [zoneAlerts, selectedCategory, searchQuery, preferences.categories]);
 
   const renderCards = (alerts: AlertItem[]) =>
     alerts.length ? (
@@ -85,72 +102,52 @@ export function HomePage({
       <Header
         preferences={preferences}
         setPreferences={setPreferences}
-        viewMode={viewMode}
-        setViewMode={setViewMode}
-        showViewToggle={homeTab === "urgent"}
+        viewMode="list"
+        setViewMode={() => {}}
+        showViewToggle={false}
         onNotifications={() => onNavigate("notifications")}
         serviceZones={SERVICE_ZONES}
       />
       <main className="app-content">
-        <div className="home-tab-toggle">
-          <button
-            type="button"
-            className={homeTab === "urgent" ? "active" : ""}
-            onClick={() => setHomeTab("urgent")}
-          >
-            <span className="live-dot" /> Urgent Alerts
-          </button>
-          <button
-            type="button"
-            className={homeTab === "jobs" ? "active" : ""}
-            onClick={() => setHomeTab("jobs")}
-          >
-            Jobs & Offers
-          </button>
+        <div className="search-bar">
+          <Icon name="news" size={18} />
+          <input
+            type="text"
+            placeholder="Search alerts, locations..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
         </div>
 
-        {homeTab === "urgent" ? (
-          <>
-            <div className="section-heading">
-              <h1>Your local situation</h1>
-              <p>Time-sensitive updates curated for {preferences.zone}</p>
-            </div>
-            <FilterPills
-              options={[
-                { value: "ALL" as const, label: "All alerts" },
-                { value: "TRAFFIC" as const, label: "Traffic" },
-                { value: "SECURITY" as const, label: "Security" },
-                { value: "ACCIDENT" as const, label: "Accident" },
-                { value: "FIRE" as const, label: "Fire" },
-              ]}
-              value={radarFilter}
-              onChange={setRadarFilter}
-            />
-            {viewMode === "list" ? renderCards(urgentAlerts) : urgentAlerts.length ? <MapView alerts={urgentAlerts} onOpen={onAlertOpen} /> : <EmptyState />}
-          </>
-        ) : (
-          <>
-            <div className="section-heading board-heading">
-              <h1>Jobs & Local Offers</h1>
-              <p>Featured job postings, community news and sponsored local promotions</p>
-            </div>
-            <PostAlertCard zone={preferences.zone} />
-            <FilterPills
-              options={[
-                { value: "ALL" as const, label: "Everything" },
-                { value: "JOB" as const, label: "Jobs" },
-                { value: "NEWS" as const, label: "Community" },
-                { value: "PROMO" as const, label: "Promos" },
-              ]}
-              value={boardFilter}
-              onChange={setBoardFilter}
-            />
-            {jobsAlerts.some((item) => item.isPinned) && <p className="feed-label">Featured near you</p>}
-            {renderCards(jobsAlerts)}
-          </>
-        )}
+        <div className="category-tags">
+          <button
+            type="button"
+            className={selectedCategory === "ALL" ? "active" : ""}
+            onClick={() => setSelectedCategory("ALL")}
+          >
+            All
+          </button>
+          {Object.keys(CATEGORY_COLORS).map((cat) => (
+            <button
+              type="button"
+              key={cat}
+              className={selectedCategory === cat ? "active" : ""}
+              onClick={() => setSelectedCategory(cat as AlertCategory)}
+              style={
+                selectedCategory === cat
+                  ? { backgroundColor: CATEGORY_COLORS[cat as AlertCategory].bg, color: CATEGORY_COLORS[cat as AlertCategory].text }
+                  : {}
+              }
+            >
+              {cat.charAt(0) + cat.slice(1).toLowerCase()}
+            </button>
+          ))}
+        </div>
+
+        <PostAlertCard zone={preferences.zone} />
+        {renderCards(filteredAlerts)}
       </main>
-      <BottomNav route="radar" navigate={onNavigate} />
+      <BottomNav route="home" navigate={onNavigate} />
     </>
   );
 }

@@ -1,12 +1,8 @@
-export type AlertTab = "RADAR" | "BOARD";
-
-export type RadarCategory = "TRAFFIC" | "SECURITY" | "ACCIDENT" | "FIRE";
-export type BoardCategory = "JOB" | "NEWS" | "PROMO";
+export type AlertCategory = "TRAFFIC" | "SECURITY" | "ACCIDENT" | "FIRE" | "WATER" | "POWER" | "JOB" | "NEWS" | "PROMO" | "OTHER";
 
 export interface AlertItem {
   id: string;
-  tab: AlertTab;
-  category: RadarCategory | BoardCategory;
+  category: AlertCategory;
   title: string;
   summary: string;
   zone: string;
@@ -31,7 +27,7 @@ export interface AlertItem {
 export interface UserPreferences {
   zone: string;
   radiusKm: number;
-  pushRadarEnabled: boolean;
-  pushBoardEnabled: boolean;
+  pushEnabled: boolean;
   savedAlertIds: string[];
+  categories: AlertCategory[];
 }

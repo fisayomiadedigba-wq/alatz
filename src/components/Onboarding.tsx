@@ -7,9 +7,9 @@ import { detectUserZone } from "../lib/locationUtils";
 const DEFAULT_PREFERENCES: UserPreferences = {
   zone: "Ikeja",
   radiusKm: 5,
-  pushRadarEnabled: true,
-  pushBoardEnabled: false,
+  pushEnabled: true,
   savedAlertIds: [],
+  categories: ["TRAFFIC", "SECURITY", "ACCIDENT", "FIRE", "WATER", "POWER", "JOB", "NEWS", "PROMO", "OTHER"],
 };
 
 interface OnboardingProps {

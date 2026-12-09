@@ -1,4 +1,4 @@
-import type { AlertItem } from "../types/alert";
+import type { AlertItem, AlertCategory } from "../types/alert";
 
 const now = Date.now();
 const minutesAgo = (minutes: number) =>
@@ -24,7 +24,6 @@ export const SERVICE_ZONES = [
 export const MOCK_ALERTS: AlertItem[] = [
   {
     id: "rad-001",
-    tab: "RADAR",
     category: "TRAFFIC",
     title: "Heavy gridlock on Third Mainland Bridge",
     summary:
@@ -41,7 +40,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-002",
-    tab: "RADAR",
     category: "SECURITY",
     title: "Police checkpoint and diversion at Admiralty Way",
     summary:
@@ -58,7 +56,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-003",
-    tab: "RADAR",
     category: "FIRE",
     title: "Fire outbreak contained at Computer Village plaza",
     summary:
@@ -76,7 +73,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-004",
-    tab: "RADAR",
     category: "ACCIDENT",
     title: "Minor collision blocking service lane",
     summary:
@@ -93,7 +89,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-005",
-    tab: "RADAR",
     category: "TRAFFIC",
     title: "Slow traffic toward CMS",
     summary:
@@ -110,7 +105,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-001",
-    tab: "BOARD",
     category: "JOB",
     title: "Urgent hire: Store supervisor and cashiers",
     summary:
@@ -127,7 +121,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-002",
-    tab: "BOARD",
     category: "JOB",
     title: "Junior React / Next.js developer (hybrid)",
     summary:
@@ -144,7 +137,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-003",
-    tab: "BOARD",
     category: "NEWS",
     title: "Weekend road repairs scheduled in Surulere",
     summary:
@@ -161,7 +153,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-004",
-    tab: "BOARD",
     category: "PROMO",
     title: "Free health checks for Lekki residents",
     summary:
@@ -178,7 +169,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-005",
-    tab: "BOARD",
     category: "NEWS",
     title: "New evening ferry trips added from Ajah",
     summary:
@@ -194,7 +184,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-006",
-    tab: "RADAR",
     category: "TRAFFIC",
     title: "Traffic building up at Iwo Road interchange",
     summary:
@@ -211,7 +200,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-007",
-    tab: "RADAR",
     category: "ACCIDENT",
     title: "Vehicle incident near Mokola roundabout",
     summary:
@@ -228,7 +216,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-008",
-    tab: "RADAR",
     category: "SECURITY",
     title: "Routine security checks along Ring Road",
     summary:
@@ -245,7 +232,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-006",
-    tab: "BOARD",
     category: "JOB",
     title: "Customer support associates needed",
     summary:
@@ -262,7 +248,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-007",
-    tab: "BOARD",
     category: "NEWS",
     title: "Community clean-up scheduled for Saturday",
     summary:
@@ -278,7 +263,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-008",
-    tab: "BOARD",
     category: "PROMO",
     title: "Free business clinic for local founders",
     summary:
@@ -296,7 +280,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   // Additional MVP scenarios - Ikorodu
   {
     id: "rad-009",
-    tab: "RADAR",
     category: "TRAFFIC",
     title: "Gridlock at Ikorodu Roundabout",
     summary:
@@ -313,7 +296,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-010",
-    tab: "RADAR",
     category: "SECURITY",
     title: "Increased patrol at Ikorodu Garage",
     summary:
@@ -330,7 +312,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-009",
-    tab: "BOARD",
     category: "JOB",
     title: "Truck drivers needed for logistics company",
     summary:
@@ -348,7 +329,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   // Oshodi scenarios
   {
     id: "rad-011",
-    tab: "RADAR",
     category: "TRAFFIC",
     title: "Congestion at Oshodi-Apapa expressway",
     summary:
@@ -365,7 +345,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-012",
-    tab: "RADAR",
     category: "ACCIDENT",
     title: "Two-vehicle collision at Oshodi Underpass",
     summary:
@@ -382,7 +361,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-010",
-    tab: "BOARD",
     category: "JOB",
     title: "Sales representatives for FMCG company",
     summary:
@@ -400,7 +378,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   // Agege scenarios
   {
     id: "rad-013",
-    tab: "RADAR",
     category: "TRAFFIC",
     title: "Slow movement at Agege Motor Road",
     summary:
@@ -417,7 +394,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-014",
-    tab: "RADAR",
     category: "FIRE",
     title: "Market fire under control at Agege",
     summary:
@@ -434,7 +410,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-011",
-    tab: "BOARD",
     category: "NEWS",
     title: "New primary school opening in Agege",
     summary:
@@ -452,7 +427,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   // Festac scenarios
   {
     id: "rad-015",
-    tab: "RADAR",
     category: "SECURITY",
     title: "Security alert: Festac Town",
     summary:
@@ -469,7 +443,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-016",
-    tab: "RADAR",
     category: "TRAFFIC",
     title: "Traffic on Festac Link Bridge",
     summary:
@@ -486,7 +459,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-012",
-    tab: "BOARD",
     category: "JOB",
     title: "Hotel staff recruitment",
     summary:
@@ -503,7 +475,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-013",
-    tab: "BOARD",
     category: "PROMO",
     title: "Weekend discount at Festac Mall",
     summary:
@@ -521,7 +492,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   // Additional scenarios for existing zones
   {
     id: "rad-017",
-    tab: "RADAR",
     category: "TRAFFIC",
     title: "Lekki-Epe Expressway congestion",
     summary:
@@ -538,7 +508,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-018",
-    tab: "RADAR",
     category: "FIRE",
     title: "Electrical fire at Yaba market",
     summary:
@@ -555,7 +524,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-014",
-    tab: "BOARD",
     category: "JOB",
     title: "Marketing manager for tech startup",
     summary:
@@ -572,7 +540,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-015",
-    tab: "BOARD",
     category: "NEWS",
     title: "Power restoration update for Surulere",
     summary:
@@ -589,7 +556,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-019",
-    tab: "RADAR",
     category: "ACCIDENT",
     title: "Motorcycle accident at Maryland",
     summary:
@@ -606,7 +572,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "rad-020",
-    tab: "RADAR",
     category: "SECURITY",
     title: "Armed robbery report in Ajah",
     summary:
@@ -623,7 +588,6 @@ export const MOCK_ALERTS: AlertItem[] = [
   },
   {
     id: "brd-016",
-    tab: "BOARD",
     category: "PROMO",
     title: "Back-to-school supplies discount",
     summary:

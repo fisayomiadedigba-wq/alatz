@@ -325,6 +325,105 @@
   text-decoration: underline;
 }
 
+/* Search Bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #172033;
+}
+
+.search-bar input::placeholder {
+  color: #9ca3af;
+}
+
+.search-bar svg {
+  color: #6b7280;
+}
+
+/* Category Tags */
+.category-tags {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+}
+
+.category-tags::-webkit-scrollbar {
+  display: none;
+}
+
+.category-tags button {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  background: white;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.category-tags button.active {
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.category-tags button:hover:not(.active) {
+  background: #f3f4f6;
+}
+
+/* Category Preferences in Profile */
+.category-preferences {
+  margin-top: 20px;
+}
+
+.category-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.category-toggles button {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  background: white;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.category-toggles button.active {
+  background: #172033;
+  color: white;
+  border-color: #172033;
+}
+
+.category-toggles button:hover:not(.active) {
+  background: #f3f4f6;
+}
+
 /* Home Tab Toggle */
 .home-tab-toggle {
   display: flex;
