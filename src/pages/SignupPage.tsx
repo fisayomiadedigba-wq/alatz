@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Icon } from "../components/ui/Icon";
-import { SERVICE_ZONES } from "../data/mockAlerts";
+import { detectUserZone } from "../lib/locationUtils";
 
 interface SignupPageProps {
   onSignup: () => void;
@@ -13,7 +13,25 @@ export function SignupPage({ onSignup, onNavigateToLogin }: SignupPageProps) {
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [zone, setZone] = useState("Ikeja");
+  const [locating, setLocating] = useState(false);
+  const [locationStatus, setLocationStatus] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  const locate = async () => {
+    setLocating(true);
+    setLocationStatus("");
+    const result = await detectUserZone();
+    setLocating(false);
+    
+    if (result.error) {
+      setLocationStatus(result.error);
+    } else if (result.zone) {
+      setZone(result.zone);
+      setLocationStatus(`Detected: ${result.zone}`);
+    } else {
+      setLocationStatus("Unable to detect your zone. Using default location.");
+    }
+  };
 
   const handleEmailSignup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,16 +109,11 @@ export function SignupPage({ onSignup, onNavigateToLogin }: SignupPageProps) {
               minLength={8}
             />
           </label>
-          <label>
-            Home zone
-            <div className="select-wrap auth-select">
-              <Icon name="pin" size={18} />
-              <select value={zone} onChange={(e) => setZone(e.target.value)}>
-                {SERVICE_ZONES.map((item) => <option key={item}>{item}</option>)}
-              </select>
-              <Icon name="chevron" size={16} />
-            </div>
-          </label>
+          <button type="button" className="locate-button" onClick={locate}>
+            <Icon name="locate" size={19} />
+            {locating ? "Finding your location…" : "Use my current location"}
+          </button>
+          {locationStatus && <p className="location-status">{locationStatus}</p>}
           <button type="submit" className="primary-button" disabled={isLoading}>
             {isLoading ? "Creating account..." : "Create account"}
           </button>
@@ -132,7 +145,7 @@ export function SignupPage({ onSignup, onNavigateToLogin }: SignupPageProps) {
             disabled={isLoading}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.05 20.28c-.98.95-2.05.88-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.76-2.53 3.08zM12.03 7.25c-.15-2.23 1.66-4.07 2.98-4.25.29 2.58-2.54 4.5-2.98 4.25z"/>
+              <path d="M17.05 20.28c-.98.95-2.05.88-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.76-2.53 3.08zM12.03 7.25c-.15-2.23 1.66-4.07 2.98-4.25c.29 2.58-2.54 4.5-2.98 4.25z"/>
             </svg>
             Apple
           </button>

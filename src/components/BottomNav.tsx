@@ -4,8 +4,15 @@ type NavRoute = "home" | "notifications" | "saved" | "profile";
 
 interface BottomNavProps {
   route: NavRoute;
-  navigate: (route: NavRoute) => void;
+  navigate: (path: string) => void;
 }
+
+const routePaths: Record<NavRoute, string> = {
+  home: "/",
+  notifications: "/notifications",
+  saved: "/saved",
+  profile: "/profile",
+};
 
 export function BottomNav({ route, navigate }: BottomNavProps) {
   const items: { route: NavRoute; label: string; icon: IconName }[] = [
@@ -21,7 +28,7 @@ export function BottomNav({ route, navigate }: BottomNavProps) {
           type="button"
           key={item.route}
           className={route === item.route ? "active" : ""}
-          onClick={() => navigate(item.route)}
+          onClick={() => navigate(routePaths[item.route])}
         >
           <span><Icon name={item.icon} size={21} /></span>
           {item.label}

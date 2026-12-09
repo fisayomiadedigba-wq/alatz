@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import type { AlertItem, UserPreferences, AlertCategory } from "../types/alert";
+import type { AlertItem, UserPreferences } from "../types/alert";
 import { Header } from "../components/Header";
 import { AlertCard } from "../components/AlertCard";
 import { EmptyState } from "../components/EmptyState";
@@ -20,19 +20,6 @@ interface HomePageProps {
   toggleSave: (id: string) => void;
 }
 
-const CATEGORY_COLORS: Record<AlertCategory, { bg: string; text: string }> = {
-  TRAFFIC: { bg: "#fef3c7", text: "#92400e" },
-  SECURITY: { bg: "#fee2e2", text: "#991b1b" },
-  ACCIDENT: { bg: "#fce7f3", text: "#9d174d" },
-  FIRE: { bg: "#ffedd5", text: "#c2410c" },
-  WATER: { bg: "#dbeafe", text: "#1e40af" },
-  POWER: { bg: "#fef9c3", text: "#854d0e" },
-  JOB: { bg: "#d1fae5", text: "#065f46" },
-  NEWS: { bg: "#e0e7ff", text: "#3730a3" },
-  PROMO: { bg: "#f3e8ff", text: "#6b21a8" },
-  OTHER: { bg: "#f3f4f6", text: "#374151" },
-};
-
 export function HomePage({
   preferences,
   setPreferences,
@@ -45,7 +32,6 @@ export function HomePage({
   toggleSave,
 }: HomePageProps) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<AlertCategory | "ALL">("ALL");
 
   const zoneAlerts = useMemo(
     () =>
@@ -63,10 +49,6 @@ export function HomePage({
       alerts = alerts.filter((alert) => preferences.categories.includes(alert.category));
     }
     
-    if (selectedCategory !== "ALL") {
-      alerts = alerts.filter((alert) => alert.category === selectedCategory);
-    }
-    
     if (searchQuery) {
       const query = searchQuery.toLowerCase();
       alerts = alerts.filter(
@@ -78,7 +60,7 @@ export function HomePage({
     }
     
     return alerts.sort((a, b) => Number(b.isPinned) - Number(a.isPinned));
-  }, [zoneAlerts, selectedCategory, searchQuery, preferences.categories]);
+  }, [zoneAlerts, searchQuery, preferences.categories]);
 
   const renderCards = (alerts: AlertItem[]) =>
     alerts.length ? (
@@ -118,31 +100,6 @@ export function HomePage({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
-        </div>
-
-        <div className="category-tags">
-          <button
-            type="button"
-            className={selectedCategory === "ALL" ? "active" : ""}
-            onClick={() => setSelectedCategory("ALL")}
-          >
-            All
-          </button>
-          {Object.keys(CATEGORY_COLORS).map((cat) => (
-            <button
-              type="button"
-              key={cat}
-              className={selectedCategory === cat ? "active" : ""}
-              onClick={() => setSelectedCategory(cat as AlertCategory)}
-              style={
-                selectedCategory === cat
-                  ? { backgroundColor: CATEGORY_COLORS[cat as AlertCategory].bg, color: CATEGORY_COLORS[cat as AlertCategory].text }
-                  : {}
-              }
-            >
-              {cat.charAt(0) + cat.slice(1).toLowerCase()}
-            </button>
-          ))}
         </div>
 
         {renderCards(filteredAlerts)}
