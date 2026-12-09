@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Icon } from "../components/ui/Icon";
-import { detectUserZone } from "../lib/locationUtils";
 
 interface SignupPageProps {
   onSignup: () => void;
@@ -8,35 +7,13 @@ interface SignupPageProps {
 }
 
 export function SignupPage({ onSignup, onNavigateToLogin }: SignupPageProps) {
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
-  const [zone, setZone] = useState("Ikeja");
-  const [locating, setLocating] = useState(false);
-  const [locationStatus, setLocationStatus] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
-  const locate = async () => {
-    setLocating(true);
-    setLocationStatus("");
-    const result = await detectUserZone();
-    setLocating(false);
-    
-    if (result.error) {
-      setLocationStatus(result.error);
-    } else if (result.zone) {
-      setZone(result.zone);
-      setLocationStatus(`Detected: ${result.zone}`);
-    } else {
-      setLocationStatus("Unable to detect your zone. Using default location.");
-    }
-  };
 
   const handleEmailSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 1000));
     setIsLoading(false);
     onSignup();
@@ -44,7 +21,6 @@ export function SignupPage({ onSignup, onNavigateToLogin }: SignupPageProps) {
 
   const handleGoogleSignup = async () => {
     setIsLoading(true);
-    // Simulate Google OAuth
     await new Promise((resolve) => setTimeout(resolve, 1000));
     setIsLoading(false);
     onSignup();
@@ -52,7 +28,6 @@ export function SignupPage({ onSignup, onNavigateToLogin }: SignupPageProps) {
 
   const handleAppleSignup = async () => {
     setIsLoading(true);
-    // Simulate Apple Sign In
     await new Promise((resolve) => setTimeout(resolve, 1000));
     setIsLoading(false);
     onSignup();
@@ -70,16 +45,6 @@ export function SignupPage({ onSignup, onNavigateToLogin }: SignupPageProps) {
 
         <form onSubmit={handleEmailSignup} className="auth-form">
           <label>
-            Full name
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="John Doe"
-              required
-            />
-          </label>
-          <label>
             Email address
             <input
               type="email"
@@ -87,15 +52,6 @@ export function SignupPage({ onSignup, onNavigateToLogin }: SignupPageProps) {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
               required
-            />
-          </label>
-          <label>
-            Phone number (optional)
-            <input
-              type="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="+234 800 000 0000"
             />
           </label>
           <label>
@@ -109,11 +65,6 @@ export function SignupPage({ onSignup, onNavigateToLogin }: SignupPageProps) {
               minLength={8}
             />
           </label>
-          <button type="button" className="locate-button" onClick={locate}>
-            <Icon name="locate" size={19} />
-            {locating ? "Finding your location…" : "Use my current location"}
-          </button>
-          {locationStatus && <p className="location-status">{locationStatus}</p>}
           <button type="submit" className="primary-button" disabled={isLoading}>
             {isLoading ? "Creating account..." : "Create account"}
           </button>
