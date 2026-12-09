@@ -20,6 +20,7 @@ export function Profile({
   onLogout,
 }: ProfileProps) {
   const [activePanel, setActivePanel] = useState<string | null>(null);
+  const [categoriesExpanded, setCategoriesExpanded] = useState(false);
   const [profileName, setProfileName] = useState("Tobi Adebayo");
   const [profileEmail, setProfileEmail] = useState("tobi@alatz.app");
 
@@ -114,26 +115,34 @@ export function Profile({
           <Switch checked={preferences.pushEnabled} onChange={() => setPreferences((p) => ({ ...p, pushEnabled: !p.pushEnabled }))} />
         </div>
         <div className="category-preferences">
-          <span className="field-label">Alert categories</span>
-          <div className="category-toggles">
-            {(["TRAFFIC", "SECURITY", "ACCIDENT", "FIRE", "WATER", "POWER", "JOB", "NEWS", "PROMO", "OTHER"] as AlertCategory[]).map((cat) => (
-              <button
-                type="button"
-                key={cat}
-                className={preferences.categories.includes(cat) ? "active" : ""}
-                onClick={() => {
-                  setPreferences((p) => ({
-                    ...p,
-                    categories: p.categories.includes(cat)
-                      ? p.categories.filter((c) => c !== cat)
-                      : [...p.categories, cat],
-                  }));
-                }}
-              >
-                {cat.charAt(0) + cat.slice(1).toLowerCase()}
-              </button>
-            ))}
-          </div>
+          <button
+            type="button"
+            className="category-header"
+            onClick={() => setCategoriesExpanded(!categoriesExpanded)}
+          >
+            <span className="field-label">Alert categories</span>
+            <Icon name="arrow" size={16} style={{ transform: categoriesExpanded ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }} />
+          </button>
+          {categoriesExpanded && (
+            <div className="category-toggles">
+              {(["TRAFFIC", "SECURITY", "ACCIDENT", "FIRE", "WATER", "POWER", "JOB", "NEWS", "OTHER"] as AlertCategory[]).map((cat) => (
+                <div key={cat} className="category-toggle-row">
+                  <span>{cat.charAt(0) + cat.slice(1).toLowerCase()}</span>
+                  <Switch
+                    checked={preferences.categories.includes(cat)}
+                    onChange={() => {
+                      setPreferences((p) => ({
+                        ...p,
+                        categories: p.categories.includes(cat)
+                          ? p.categories.filter((c) => c !== cat)
+                          : [...p.categories, cat],
+                      }));
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

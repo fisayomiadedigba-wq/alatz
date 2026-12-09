@@ -30,7 +30,7 @@ export function BottomNav({ route, navigate }: BottomNavProps) {
           className={route === item.route ? "active" : ""}
           onClick={() => navigate(routePaths[item.route])}
         >
-          <span><Icon name={item.icon} size={21} /></span>
+          <span><Icon name={item.icon} size={24} /></span>
           {item.label}
         </button>
       ))}
