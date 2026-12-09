@@ -2,8 +2,8 @@ import { useState } from "react";
 import type { UserPreferences, AlertCategory } from "../types/alert";
 import { Icon } from "./ui/Icon";
 import { Switch } from "./ui/Switch";
-import { PostAlertCard } from "./PostAlertCard";
 import { SERVICE_ZONES } from "../data/mockAlerts";
+import { detectUserZone } from "../lib/locationUtils";
 import type { NavRoute } from "./BottomNav";
 
 interface ProfileProps {
@@ -80,18 +80,22 @@ export function Profile({
         </div>
       </div>
 
-      <PostAlertCard zone={preferences.zone} />
-
       <section className="settings-card" id="alert-preferences">
         <div className="profile-section-title"><h2>Alert preferences</h2><button type="button" onClick={() => navigate("notifications")}>View alerts</button></div>
-        <label className="field-label" htmlFor="profile-zone">Primary location</label>
-        <div className="select-wrap setup-select">
-          <Icon name="pin" size={19} />
-          <select id="profile-zone" value={preferences.zone} onChange={(e) => setPreferences((p) => ({ ...p, zone: e.target.value }))}>
-            <option>All locations</option>
-            {SERVICE_ZONES.map((item) => <option key={item}>{item}</option>)}
-          </select>
-          <Icon name="chevron" size={18} />
+        <div className="location-section">
+          <span className="field-label">Primary location</span>
+          <div className="current-location">
+            <Icon name="pin" size={19} />
+            <span>{preferences.zone}</span>
+            <button type="button" className="update-location-btn" onClick={async () => {
+              const result = await detectUserZone();
+              if (result.zone) {
+                setPreferences((p) => ({ ...p, zone: result.zone }));
+              }
+            }}>
+              <Icon name="locate" size={16} /> Update
+            </button>
+          </div>
         </div>
         <div className="radius-heading">
           <span className="field-label">Active radius</span>

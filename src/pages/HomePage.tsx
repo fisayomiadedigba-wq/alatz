@@ -3,7 +3,6 @@ import type { AlertItem, UserPreferences, AlertCategory } from "../types/alert";
 import { Header } from "../components/Header";
 import { AlertCard } from "../components/AlertCard";
 import { EmptyState } from "../components/EmptyState";
-import { PostAlertCard } from "../components/PostAlertCard";
 import { BottomNav, type NavRoute } from "../components/BottomNav";
 import { Icon } from "../components/ui/Icon";
 import { MOCK_ALERTS, SERVICE_ZONES } from "../data/mockAlerts";
@@ -59,8 +58,10 @@ export function HomePage({
   const filteredAlerts = useMemo(() => {
     let alerts = filterExpiredAlerts(zoneAlerts);
     
-    // Filter by user's selected categories
-    alerts = alerts.filter((alert) => preferences.categories.includes(alert.category));
+    // Filter by user's selected categories (only if categories are defined and not empty)
+    if (preferences.categories && preferences.categories.length > 0) {
+      alerts = alerts.filter((alert) => preferences.categories.includes(alert.category));
+    }
     
     if (selectedCategory !== "ALL") {
       alerts = alerts.filter((alert) => alert.category === selectedCategory);
@@ -144,7 +145,6 @@ export function HomePage({
           ))}
         </div>
 
-        <PostAlertCard zone={preferences.zone} />
         {renderCards(filteredAlerts)}
       </main>
       <BottomNav route="home" navigate={onNavigate} />

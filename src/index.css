@@ -424,6 +424,95 @@
   background: #f3f4f6;
 }
 
+/* Location Section */
+.location-section {
+  margin-bottom: 20px;
+}
+
+.current-location {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-radius: 12px;
+  margin-top: 8px;
+}
+
+.current-location span {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+  color: #172033;
+}
+
+.update-location-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #172033;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.update-location-btn:hover {
+  background: #0f172a;
+}
+
+.location-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 12px;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+
+.location-display span {
+  font-size: 16px;
+  font-weight: 600;
+  color: #172033;
+}
+
+/* Header Location */
+.header-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f9fafb;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #172033;
+}
+
+.update-location-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: #172033;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.update-location-header:hover {
+  background: #0f172a;
+}
+
 /* Home Tab Toggle */
 .home-tab-toggle {
   display: flex;
@@ -1187,10 +1276,10 @@
   display: grid;
   width: 100%;
   max-width: 448px;
-  height: 75px;
+  height: 85px;
   grid-template-columns: repeat(4, 1fr);
   margin: 0 auto;
-  padding: 7px 9px max(8px, env(safe-area-inset-bottom));
+  padding: 12px 16px max(12px, env(safe-area-inset-bottom));
   border-top: 1px solid #dfe7e4;
   background: rgba(255,255,255,.96);
   backdrop-filter: blur(14px);
@@ -1200,18 +1289,18 @@
   display: flex;
   align-items: center;
   flex-direction: column;
-  gap: 3px;
+  gap: 6px;
   color: #8b9693;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 680;
 }
 
 .bottom-nav button span {
   display: grid;
-  width: 38px;
-  height: 34px;
+  width: 44px;
+  height: 40px;
   place-items: center;
-  border-radius: 11px;
+  border-radius: 12px;
 }
 
 .bottom-nav button.active {

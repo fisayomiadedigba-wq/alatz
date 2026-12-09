@@ -1,6 +1,7 @@
 import type { UserPreferences } from "../types/alert";
 import { Icon } from "./ui/Icon";
 import type { IconName } from "./ui/Icon";
+import { detectUserZone } from "../lib/locationUtils";
 
 type ViewMode = "list" | "map";
 
@@ -23,6 +24,13 @@ export function Header({
   onNotifications,
   serviceZones,
 }: HeaderProps) {
+  const handleUpdateLocation = async () => {
+    const result = await detectUserZone();
+    if (result.zone) {
+      setPreferences((p) => ({ ...p, zone: result.zone }));
+    }
+  };
+
   return (
     <header className="app-header">
       <div className="header-top">
@@ -36,17 +44,12 @@ export function Header({
         </button>
       </div>
       <div className="location-controls">
-        <div className="select-wrap header-select">
+        <div className="header-location">
           <Icon name="pin" size={17} />
-          <select
-            aria-label="Active zone"
-            value={preferences.zone}
-            onChange={(e) => setPreferences((p) => ({ ...p, zone: e.target.value }))}
-          >
-            <option>All locations</option>
-            {serviceZones.map((zone) => <option key={zone}>{zone}</option>)}
-          </select>
-          <Icon name="chevron" size={16} />
+          <span>{preferences.zone}</span>
+          <button type="button" className="update-location-header" onClick={handleUpdateLocation} aria-label="Update location">
+            <Icon name="locate" size={14} />
+          </button>
         </div>
         <span className="radius-pill">{preferences.radiusKm} km radius</span>
         {showViewToggle && (

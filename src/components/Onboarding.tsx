@@ -34,7 +34,7 @@ export function Onboarding({ onComplete }: OnboardingProps) {
       setZone(result.zone);
       setLocationStatus(`Detected: ${result.zone}`);
     } else {
-      setLocationStatus("Unable to detect your zone. Please choose manually below.");
+      setLocationStatus("Unable to detect your zone. Using default location.");
     }
   };
 
@@ -70,14 +70,9 @@ export function Onboarding({ onComplete }: OnboardingProps) {
           {locating ? "Finding your location…" : "Use my current location"}
         </button>
         {locationStatus && <p className="location-status">{locationStatus}</p>}
-        <div className="divider"><span>or choose manually</span></div>
-        <label className="field-label" htmlFor="zone">Primary zone</label>
-        <div className="select-wrap setup-select">
+        <div className="location-display">
           <Icon name="pin" size={19} />
-          <select id="zone" value={zone} onChange={(e) => setZone(e.target.value)}>
-            {SERVICE_ZONES.map((item) => <option key={item}>{item}</option>)}
-          </select>
-          <Icon name="chevron" size={18} />
+          <span>{zone}</span>
         </div>
         <div className="radius-heading">
           <span className="field-label">Alert radius</span>
