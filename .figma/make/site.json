@@ -1,0 +1,10 @@
+{
+  "description": "Get location-based Lagos traffic, safety and fire alerts alongside nearby jobs and community updates, helping residents stay informed and act quickly.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
